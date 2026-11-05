@@ -1,0 +1,20 @@
+{
+  "skill": "z-agent-activity-log",
+  "test_cases": [
+    {
+      "name": "record_decision",
+      "input": "I just decided to pivot the offer pricing to $297 and need to log this meaningful work.",
+      "assertions": ["Creates a Markdown entry with Status done or needs Jack", "Uses correct template and path activity/YYYY/MM/DD/", "Confirms repo is private before write", "Includes agent, time in America/Edmonton, Entry ID, keywords"]
+    },
+    {
+      "name": "retrieve_past_work",
+      "input": "Where did I work on the Canmore directory offer this morning?",
+      "assertions": ["Browses the relevant Mountain Time date folder first", "Returns agent, time, title, short outcome and link", "Checks for corrections", "Distinguishes confirmed vs possible matches"]
+    },
+    {
+      "name": "no_github_access_handoff",
+      "input": "Log this completed research result but I have no GitHub write access.",
+      "assertions": ["Prepares full Markdown entry", "Sends to Hannibal for recording or gives to Jack if no route", "Does not claim it was saved until confirmed", "Preserves original agent, time, ID and path"]
+    }
+  ]
+}

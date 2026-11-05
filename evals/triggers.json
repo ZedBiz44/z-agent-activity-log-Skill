@@ -1,0 +1,9 @@
+{
+  "skill": "z-agent-activity-log",
+  "test_cases": [
+    {"input": "Use the Z Agent Activity Log Skill to record this decision", "should_trigger": true},
+    {"input": "Where did I work on that client offer yesterday?", "should_trigger": true},
+    {"input": "Log the meaningful result from this session to the activity log", "should_trigger": true},
+    {"input": "What is the weather in Banff today?", "should_trigger": false}
+  ]
+}

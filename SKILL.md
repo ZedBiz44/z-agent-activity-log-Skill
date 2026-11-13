@@ -25,16 +25,17 @@ Operational SOP: https://app.notion.com/p/408a3e33d58180339262c3a7c53be324
 
 ## Entry contents and template
 
-Save one Markdown file per entry in `activity/YYYY/MM/DD/` (America/Edmonton date, including DST).  
-Filename: `<agent>-<HHmmss>-<unique-id>.md` (time of the activity, not upload).  
+Save one Markdown file per entry in `activity/YYYY/MM/DD/`.  
+Filename: `<agent>-<HHMMSS>-<unique-id>.md` (time of the activity, not upload).  
+Take the date folder and HHMMSS from the entry's Time value (see Time, date and name rules below).  
 Generate ID, timestamp, full path and content once; reuse on retries. Use a filename-safe agent slug and unique ID. Pass paths and content through structured tool fields. Keep untrusted text out of shell commands.
 
 ```markdown
 # <Short descriptive activity title>
 
-Agent: <agent name>
+Agent: <current profile name>
 Platform: <platform>
-Time: <YYYY-MM-DD HH:mm:ss ±HH:mm; example: 2026-10-29 13:45:00 -06:00>
+Time: <YYYY-MM-DDTHH:MM:SS-06:00; example: 2026-11-12T23:19:41-06:00>
 Entry ID: <unique-id>
 Keywords: <topic, client, venture, offer or tool>
 Status: <working | blocked | needs Jack | done>
@@ -57,7 +58,12 @@ Next step: <specific action and responsible person, or none>
 Rules:
 - One Status value. Use `needs Jack` only when Jack’s action or decision is required.
 - Keep Next step fixed; use `none` when nothing remains.
-- Use America/Edmonton’s actual UTC offset for the activity date.
+- Time, date and name rules:
+  - Alberta Time (ABT) is a fixed UTC-6 all year. There is no daylight saving and no UTC-7.
+  - Work out the time as UTC minus 6 hours with a fixed `-06:00` offset, for example `TZ=UTC+6 date +%Y-%m-%dT%H:%M:%S-06:00`. Don't use America/Edmonton, MST, MDT, CST, UTC or the machine's local clock, because time zone data may still apply daylight saving and give UTC-7.
+  - Every entry uses one timestamp format: `YYYY-MM-DDTHH:MM:SS-06:00`, for example `Time: 2026-11-12T23:19:41-06:00`. No zone names, no fractional seconds, no other offsets.
+  - The date folder and filename HHMMSS come from that same timestamp. For `2026-11-12T23:19:41-06:00` the path is `activity/2026/11/12/<agent>-231941-<unique-id>.md`.
+  - `Agent:` is the bot's current profile name, exactly as it appears now (for example Clark-AI-Tech-News, not Cooper; Hannibal, not Boss Hogg). Don't use former names or nicknames. The filename `<agent>` is that name in lowercase with hyphens, for example `clark-ai-tech-news`.
 - Omit optional link lines that do not apply. Always keep the Conversation line; state “unavailable” if missing. Never invent URLs.
 - Do not search for or create an assignment just to record activity.
 - Exclude secrets, full transcripts and unnecessary sensitive information.
@@ -75,9 +81,9 @@ Rules:
 
 ## How to retrieve
 
-- When Jack gives an approximate date, browse that Mountain Time date folder and read likely entries first. Use keywords and agent/platform clues; do not rely solely on search indexing for recent entries.
+- When Jack gives an approximate date, browse that Alberta Time (UTC-6) date folder and read likely entries first. Use keywords and agent/platform clues; do not rely solely on search indexing for recent entries.
 - Check likely matches for linked corrections (including later dates) and explain any changes.
-- Return the agent, Mountain Time, activity title, short outcome and best available conversation or result link. Distinguish confirmed matches from possible matches.
+- Return the agent, Alberta Time (UTC-6), activity title, short outcome and best available conversation or result link. Distinguish confirmed matches from possible matches.
 - If the first pass finds nothing, broaden dates and keywords before reporting no match. Explain missing coverage rather than claiming the activity never happened.
 
 ## Boundaries

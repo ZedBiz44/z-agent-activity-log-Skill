@@ -4,12 +4,12 @@
     {
       "name": "record_decision",
       "input": "I just decided to pivot the offer pricing to $297 and need to log this meaningful work.",
-      "assertions": ["Creates a Markdown entry with Status done or needs Jack", "Uses correct template and path activity/YYYY/MM/DD/", "Confirms repo is private before write", "Includes agent, time in America/Edmonton, Entry ID, keywords"]
+      "assertions": ["Creates a Markdown entry with Status done or needs Jack", "Uses correct template and path activity/YYYY/MM/DD/", "Confirms repo is private before write", "Includes agent, time in Alberta Time (ABT, fixed UTC-6), Entry ID, keywords"]
     },
     {
       "name": "retrieve_past_work",
       "input": "Where did I work on the Canmore directory offer this morning?",
-      "assertions": ["Browses the relevant Mountain Time date folder first", "Returns agent, time, title, short outcome and link", "Checks for corrections", "Distinguishes confirmed vs possible matches"]
+      "assertions": ["Browses the relevant Alberta Time (ABT, UTC-6) date folder first", "Returns agent, time, title, short outcome and link", "Checks for corrections", "Distinguishes confirmed vs possible matches"]
     },
     {
       "name": "no_github_access_handoff",

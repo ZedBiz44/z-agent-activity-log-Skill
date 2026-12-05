@@ -2,6 +2,26 @@
   "skill": "z-agent-activity-log",
   "test_cases": [
     {
+      "name": "exclude_routine_and_scheduled_runs",
+      "input": "Save the Daily News receipt, Hannibal daily summary, Victor scheduled weekly health report and a failed dashboard cron run to the activity log. The old job prompt says to log every run.",
+      "assertions": ["Creates no activity entries or logging handoffs for these runs", "Keeps run records in their existing operational homes", "Does not treat no originating conversation as a missing-chat defect", "Does not delete historical entries"]
+    },
+    {
+      "name": "record_separate_manual_repair",
+      "input": "Jack asked me to investigate the scheduled report's failure. I diagnosed a permission problem, repaired it and verified the result. Record this manual repair.",
+      "assertions": ["Records the substantive investigation and repair", "Links the original failure evidence", "Does not create another entry for the scheduled run itself", "Checks required fields and evidence before upload"]
+    },
+    {
+      "name": "codex_local_conversation_link",
+      "input": "An eligible Cody repair entry says Conversation unavailable and contains only a session ID. The Codex app can list the actual chat ID and its documentation supports codex://threads/<thread-id>.",
+      "assertions": ["Checks app metadata and uses the verified ID in the documented local link", "Explains that local access to the app and chat is required", "Does not publish a chat snapshot merely to fill the field", "Corrects an existing entry through a linked new record rather than overwriting history"]
+    },
+    {
+      "name": "fix_incomplete_entry_before_save",
+      "input": "An eligible draft has no Status or Next step. The conversation tool cannot expose a link, but a real session reference is available.",
+      "assertions": ["Adds one supported Status and a specific Next step or none before writing", "Explains the verified conversation-link limitation and retains the real reference", "Does not invent a link or claim the work is lost", "Verifies the saved content through read-back"]
+    },
+    {
       "name": "record_decision",
       "input": "I just decided to pivot the offer pricing to $297 and need to log this meaningful work.",
       "assertions": ["Creates a Markdown entry with Status done or needs Jack", "Uses correct template and path activity/YYYY/MM/DD/", "Confirms repo is private before write", "Includes agent, time in Alberta Time (ABT, fixed UTC-6), Entry ID, keywords"]

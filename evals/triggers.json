@@ -4,6 +4,9 @@
     {"input": "Use the Z Agent Activity Log Skill to record this decision", "should_trigger": true},
     {"input": "Where did I work on that client offer yesterday?", "should_trigger": true},
     {"input": "Log the meaningful result from this session to the activity log", "should_trigger": true},
-    {"input": "What is the weather in Banff today?", "should_trigger": false}
+    {"input": "What is the weather in Banff today?", "should_trigger": false},
+    {"input": "The scheduled Daily News run completed normally", "should_trigger": false},
+    {"input": "Save this scheduled cron receipt to the activity log", "should_trigger": true},
+    {"input": "Record the separate manual investigation and verified fix for yesterday's cron failure", "should_trigger": true}
   ]
 }

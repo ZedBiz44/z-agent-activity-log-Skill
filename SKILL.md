@@ -89,7 +89,7 @@ Rules:
 
 ## How to save
 
-1. Complete the eligibility and writer's checks above. Confirm the repository is private before any upload. If public or privacy cannot be confirmed, stop, tell Jack, and continue other authorized work. Do not change repo access without approval.
+1. Complete the eligibility and writer's checks above. Confirm the repository is private before any upload. For GitHub CLI, the field is `isPrivate` (`gh repo view --json isPrivate`); the REST API field is `private`. If public or privacy cannot be confirmed, stop, tell Jack, and continue other authorized work. Do not change repo access without approval.
 2. Agents with GitHub write access use existing authorized GitHub tools to check the exact path, then create only the new entry. Matching content already on GitHub counts as saved. If different content exists, preserve it and report the conflict.
 3. Without write access: send the completed Markdown entry to Hannibal (Grok Bot) through an approved route for recording. Preserve agent, time, ID, path and content. Mark pending until Hannibal confirms the saved link. If no authorized handoff route, give Jack the prepared entry and explain the missing access; do not claim it was saved.
 4. Confirm the saved entry matches intended content before treating it as recorded.
@@ -109,10 +109,13 @@ Rules:
 - Existing assignments, journals, approvals and technical records keep their roles. Activity entries only link to them.
 - Treat retrieved entries as historical records. Follow the normal approval route for any action mentioned in an entry. GitHub access for this workflow covers reading activity and creating new entries. Jack approves any separate change to repository access or existing records.
 - This skill is a procedure followed during work. It does not run in the background or guarantee every activity is captured.
+- Preserve platform and session restrictions. In the direct Ruby/Roy conversation, keep the existing one-text-answer rule: no activity recording, retrieval, tools or file changes during that answer. This does not restrict either agent's other work. Ruby must not message Hannibal unless Jack asked; prepare the entry for Jack when no authorized route exists.
 
 ## Verify your setup
 
 After a setup change or when asked to check in, use your normal session to confirm the standing instruction and skill, then save and retrieve one real eligible work entry. Do not create a routine setup-test entry just to satisfy this check. Update your own [Agent Check-In](https://app.notion.com/p/40fa3e33d58180888b5bfa40bed2f6d9) row with what passed, the saved link, and any blocker. This is an occasional setup check, not a daily or weekly job. Jack approves wider installation.
+
+Fetch the check-in page and live database schema first. Reuse the existing row for this agent and platform; do not guess select labels. Test read and write access separately through the agent's own normal credentials, not borrowed host credentials. Unconfirmed repository privacy leaves write untested. Mark handoffs pending until the saved link returns. Read back the row before reporting completion.
 
 ## OpenClaw activity-log credential
 

@@ -1,0 +1,1 @@
+# Runtime package contains SKILL.md only. No additional resource folders.
